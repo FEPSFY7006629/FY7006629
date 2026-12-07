@@ -8,7 +8,12 @@
 </style></head>
 <body>
 <nav class="top"><a href="#abstract">Abstract</a><a href="#operation">How it works</a><a href="#efficiency">Efficiency</a><a href="#future">Future</a><a href="#references">References</a></nav>
-<header class="hero"><h1>Can the Internal-Combustion Engine Remain Relevant?</h1><p>ENG0018 Conference Project · Efficiency, emissions and the changing role of combustion power</p><p class="doc-meta"><span id="last-updated" role="status">Last updated: checking GitHub…</span> · <span id="article-word-count">calculating…</span> words including the abstract, article, figures, table and references<br><button id="verify-updated" type="button" style="margin-top:.45rem;padding:.45rem .8rem;border:1px solid #cfe7ea;border-radius:6px;background:#fff;color:#102a43;cursor:pointer">Verify last modified time</button></p></header>
+<header class="hero"><h1>Can the Internal-Combustion Engine Remain Relevant?</h1><p>ENG0018 Conference Project · Efficiency, emissions and the changing role of combustion power</p><div class="doc-meta" id="metadata-checks">
+  <div id="last-updated" role="status">Loading last update time...</div>
+  <button id="verify-updated" type="button" onclick="verifyLastUpdatedTime()" style="display:block;margin:10px auto;padding:8px 16px;border:1px solid #cfe7ea;border-radius:6px;background:#fff;color:#102a43;cursor:pointer">Verify Last Modified Time</button>
+  <p id="totalWordCount" style="margin:.5rem 0 0">Total word count: calculating...</p>
+  <hr style="border:0;border-top:1px solid #cfe7ea;margin:.8rem 0 0">
+</div></header>
 <main class="page">
 <section id="abstract" class="card"><h2>Abstract</h2><p>Internal combustion engines have transported people and goods for over a century, but their future is questioned because they emit greenhouse gases and air pollutants. This article explains the four-stroke engine and why its efficiency is lower than the ideal Otto cycle. It evaluates hybridisation and lower-carbon fuels as ways of reducing environmental waste. Historical evidence shows major improvement since Étienne Lenoir’s early engine, although further gains require greater complexity. ICEs are unlikely to disappear immediately; their role will become more specialised in hybrid powertrains and sectors where electrification is difficult.</p></section>
 <section class="card"><h2>Introduction</h2><p>It is easy to take the ICE for granted. A turn of an ignition releases enough controlled power through small explosions to move anyone and anything. Chemical energy from fuel is turned into a mechanical work as it Is turned to heat that pushes the piston, consequently that piston’s movement becomes rotation at the crankshaft. This arrangement helped make a massive scale industry.</p><p>Its success doesn’t equal no limitations, though. Most of the energy released is wasteful energy. Much of it leaves as heat or exhaust gases such as carbon dioxide and pollutants like nitrogen oxide and carbon monoxide. The big engineering question is “what is the best way to balance efficiency and environmental costs attached to an ICE engine?” <a class="cite" href="#ref-doe">[1]</a></p></section>
@@ -16,95 +21,69 @@
 <figure class="figure"><svg class="engine-svg" viewBox="0 0 680 260" role="img" aria-label="Four stages of a four-stroke engine"><rect x="22" y="56" width="140" height="120" rx="8" fill="#e6f1f5" stroke="#102a43" stroke-width="3"/><rect x="188" y="56" width="140" height="120" rx="8" fill="#e6f1f5" stroke="#102a43" stroke-width="3"/><rect x="354" y="56" width="140" height="120" rx="8" fill="#e6f1f5" stroke="#102a43" stroke-width="3"/><rect x="520" y="56" width="140" height="120" rx="8" fill="#e6f1f5" stroke="#102a43" stroke-width="3"/><g fill="#1976d2"><rect x="48" y="120" width="88" height="20"/><rect x="214" y="82" width="88" height="20"/><rect x="380" y="82" width="88" height="20"/><rect x="546" y="120" width="88" height="20"/></g><g stroke="#e7792b" stroke-width="4"><line x1="92" y1="140" x2="92" y2="165"/><line x1="258" y1="102" x2="258" y2="165"/><line x1="424" y1="102" x2="424" y2="165"/><line x1="590" y1="140" x2="590" y2="165"/></g><g class="labels" text-anchor="middle"><text x="92" y="32">1. Intake</text><text x="258" y="32">2. Compression</text><text x="424" y="32">3. Power</text><text x="590" y="32">4. Exhaust</text><text x="92" y="214">air + fuel in</text><text x="258" y="214">mixture squeezed</text><text x="424" y="214">gases push piston</text><text x="590" y="214">waste gases out</text></g><g fill="none" stroke="#168b8f" stroke-width="4"><path d="M162 116h20"/><path d="M328 116h20"/><path d="M494 116h20"/></g><g fill="#168b8f"><path d="M176 110l10 6-10 6z"/><path d="M342 110l10 6-10 6z"/><path d="M508 110l10 6-10 6z"/></g></svg><figcaption><strong>Figure 1.</strong> The four-stroke cycle.</figcaption></figure></section>
 <section id="efficiency" class="card"><h2>Efficiency constraints analysis</h2><p>The power stroke is where the engine is producing useful mechanical work that turns the wheels but its only a small part of the energy balance. Small explosions mean that a large percentage of the energy into the system is lost through heat transfer to the cooling system, exhaust gases and friction between moving parts (due to the work done to the pump gases through the cylinder. The otto cycle is only an ideal model to simplify calculations – a real engine performs much worse than this cycle. A review of spark ignition vehicle reports that they commonly only convert around 20-25% of fuel energy into motive power. <a class="cite" href="#ref-leach">[3]</a></p><p>The historical improvement is substantial. Lenoir’s model achieved 5% efficiency, hereas a modern ICE achieves a higher practical efficiency. However, a vehicle average is not the same as the tested limit. Nissan reports a 50% thermal efficiency for an engine operated at a strict efficient point in an e-POWER system. This isn’t ordinary. <a class="cite" href="#ref-lenoir">[4]</a> <a class="cite" href="#ref-nissan">[5]</a></p><figure class="figure"><h3>Reported thermal-efficiency benchmarks</h3><div class="chart"><div class="bar-row"><span>Lenoir engine</span><div class="track"><div class="bar" style="width:10%"></div></div><b>4–5%</b></div><div class="bar-row"><span>Typical SI vehicle</span><div class="track"><div class="bar" style="width:45%"></div></div><b>20–25%</b></div><div class="bar-row"><span>Specialised e-POWER engine</span><div class="track"><div class="bar" style="width:90%"></div></div><b>50%</b></div></div><figcaption><strong>Figure 2.</strong> Reported values from different sources and operating conditions; not a like-for-like experiment.</figcaption></figure><table><caption><strong>Table 1.</strong> ICE challenges and responses</caption><thead><tr><th>Challenge</th><th>Why its important</th><th>Response</th></tr></thead><tbody><tr><td>Heat and exhaust gases</td><td>Fuel energy is released before becoming shaft work</td><td>Better combustion and waste heat recovery</td></tr><tr><td>Combustion emissions</td><td>CO2 is linked to fuel carbon. Matter particulates affect air quality</td><td>After treatment, cleaner fuels and reduced fuel use/aggressive driving</td></tr></tbody></table></section>
 <section id="future" class="card"><h2>Conclusion: Hybridisation, lower-carbon fuels and the future</h2><p>Hybridisation considers the limitations of the already instated model rather than motor can assist while the vehicle is accelerating, and regenerative breaking stores the energy that would typically become break heat. The engine the intillegently turns off when the vehicle is stationary to limit the usage of fuel. The US department of Energy identifies electric assistance, on and off engine cycle and regenerative breaking as important features of a hybrid and relevant to creating a healthier environment. Hybridisation therefore reduces fuel consumption but does not make the modern ICE emission-free. <a class="cite" href="#ref-hybrid">[6]</a></p><p>Lower cabon fuels are another improvements to the efficiency of the modern ICE. Biofuels are sometimes blended with petrol or diesel, while synthetic fuels are made from carbon sources and hydrogen. The international energy agency warns that e-fuels (synthetic) are only low emission when their electricity (used at production) and carbon-inputs are low emissions, which make them expensive to manufacture and be widely used. <a class="cite" href="#ref-efuels">[7]</a> <a class="cite" href="#ref-biofuels">[8]</a></p><p>These limitations suggest that the continuation of ICE applications will depend on their usagae. Electric powertrains are already proving to be popular among passenger vehicles as theyre less mechanically complex hence lower cost to run. Electric powertrains, however, prove to be difficult and expensive to implement into the HGV, shipping and aviation industry. Lower carbon fuels and efficient hybrids may therefore remain relevant in selected sectors.</p><p>The ICE is a complex technology facing a difficult transition. Better combustion, after-treatment and hybridisation can reduce its losses, but heat, friction and exhaust energy emissions remain. ICEs are unlikely to disappear completely, but their role will become more specialised where electrification is difficult.</p></section>
-<section id="references" class="card"><h2>References</h2><ol class="refs"><li id="ref-doe">U.S. Department of Energy (2013), <em>Internal Combustion Engine Basics</em>. <a href="https://www.energy.gov/cmei/vehicles/articles/internal-combustion-engine-basics" target="_blank" rel="noopener">Source</a>.</li><li id="ref-nasa">NASA Glenn Research Center (2023), <em>Otto Cycle</em>. <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/internal-combustion-engine-otto-cycle/" target="_blank" rel="noopener">Source</a>.</li><li id="ref-leach">Leach et al. (2020), <em>Improving ICE efficiency</em>. <a href="https://www.sciencedirect.com/science/article/pii/S2666691X20300063" target="_blank" rel="noopener">Source</a>.</li><li id="ref-lenoir">Accelleron (2020), <em>Étienne Lenoir and ICE</em>. <a href="https://accelleron.com/charge-magazine/birth-of-an-idea-etienne-lenoir-and-the-internal-combustion-engine%22 target="_blank" rel="noopener">Source</a>.</li><li id="ref-nissan">Nissan (2021), <em>e-POWER: 50% thermal efficiency</em>. <a href="https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/E_POWER50/" target="_blank" rel="noopener">Source</a>.</li><li id="ref-hybrid">U.S. Department of Energy (n.d.), <em>Hybrid Electric Vehicles</em>. <a href="https://afdc.energy.gov/vehicles/electric-basics-hev" target="_blank" rel="noopener">Source</a>.</li><li id="ref-efuels">International Energy Agency (2023), <em>E-fuels and transport</em>. <a href="https://www.iea.org/reports/the-role-of-e-fuels-in-decarbonising-transport" target="_blank" rel="noopener">Source</a>.</li><li id="ref-biofuels">Jeswani et al. (2020), <em>Biofuel sustainability</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7735313/" target="_blank" rel="noopener">Source</a>.</li></ol></section>
+<section id="references" class="card"><h2>References</h2><ol class="refs"><li id="ref-doe">U.S. Department of Energy (2013), <em>Internal Combustion Engine Basics</em>. <a href="https://www.energy.gov/cmei/vehicles/articles/internal-combustion-engine-basics" target="_blank" rel="noopener">Source</a>.</li><li id="ref-nasa">NASA Glenn Research Center (2023), <em>Otto Cycle</em>. <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/internal-combustion-engine-otto-cycle/" target="_blank" rel="noopener">Source</a>.</li><li id="ref-leach">Leach et al. (2020), <em>Improving ICE efficiency</em>. <a href="https://www.sciencedirect.com/science/article/pii/S2666691X20300063" target="_blank" rel="noopener">Source</a>.</li><li id="ref-lenoir">Accelleron (2020), <em>Étienne Lenoir and ICE</em>. <a href="https://accelleron.com/charge-magazine/birth-of-an-idea-etienne-lenoir-and-the-internal-combustion-engine" target="_blank" rel="noopener">Source</a>.</li><li id="ref-nissan">Nissan (2021), <em>e-POWER: 50% thermal efficiency</em>. <a href="https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/E_POWER50/" target="_blank" rel="noopener">Source</a>.</li><li id="ref-hybrid">U.S. Department of Energy (n.d.), <em>Hybrid Electric Vehicles</em>. <a href="https://afdc.energy.gov/vehicles/electric-basics-hev" target="_blank" rel="noopener">Source</a>.</li><li id="ref-efuels">International Energy Agency (2023), <em>E-fuels and transport</em>. <a href="https://www.iea.org/reports/the-role-of-e-fuels-in-decarbonising-transport" target="_blank" rel="noopener">Source</a>.</li><li id="ref-biofuels">Jeswani et al. (2020), <em>Biofuel sustainability</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7735313/" target="_blank" rel="noopener">Source</a>.</li></ol></section>
 </main><footer>ENG0018 Computer Laboratory · Foundation Year Conference Project</footer>
 <script>
-  <!-- //////////////////////////////////////////////////////////////////////////////// -->
-  <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
-  <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <!-- Last commit time display -->
-<div id="last-updated">Loading last update time...</div>
-<!-- Verify Button -->
-<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
-    Verify Last Modified Time
-</button>
-<script>
-    async function getLastUpdatedTime() {
-        const username = 'nr0025';
-        const repo = 'FY0025';
-       
-        const url = `https://api.github.com/repos/${username}/${repo}/commits`;
-        try {
-            const response = await fetch(url, {
-                method: 'GET',
-                headers: {
-                    'Accept': 'application/vnd.github.v3+json',
-                }
-            });
-            if (!response.ok) {
-                throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
-            }
-            const commits = await response.json();
-            if (commits && commits.length > 0) {
-                const lastCommitDate = new Date(commits[0].commit.committer.date);
-               
-                // Displaying the time on load
-                document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
-            } else {
-                document.getElementById('last-updated').innerText = 'No commits found in the repository.';
-            }
-        } catch (error) {
-            console.error('Error fetching the last updated time:', error);
-            document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
-        }
+  ////////////////////////////////////////////////////////////////////////////////
+  // Adding last update and exact word-count display
+  ////////////////////////////////////////////////////////////////////////////////
+  async function getLastUpdatedTime() {
+    const username = 'nr0025';
+    const repo = 'FY0025';
+    const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+    try {
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: { 'Accept': 'application/vnd.github.v3+json' }
+      });
+      if (!response.ok) {
+        throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+      }
+      const commits = await response.json();
+      if (commits && commits.length > 0) {
+        const lastCommitDate = new Date(commits[0].commit.committer.date);
+        document.getElementById('last-updated').innerText =
+          `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+      } else {
+        document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+      }
+    } catch (error) {
+      console.error('Error fetching the last updated time:', error);
+      document.getElementById('last-updated').innerText =
+        'Error fetching update time. Please check the repository details.';
     }
-    // Function to verify the last update time by re-fetching it from the API
-    async function verifyLastUpdatedTime() {
-        document.getElementById('last-updated').innerText = 'Verifying...';
-        await getLastUpdatedTime();
-        alert("Last modified time has been successfully verified from GitHub API.");
-    }
-    // Initial load to display the time on page load
-    window.onload = getLastUpdatedTime;
-</script>
-
-
- <!-- //////////////////////////////////////////////////////////////////////////////// -->
-  <!-- ////////////////////////////// Word count function ////////////////////////////// -->
-  <!-- //////////////////////////////////////////////////////////////////////////////// -->
-<!-- Placeholder for total word count -->
-<p id="totalWordCount"></p>
-<hr>
-<script>
-  // Function to calculate and display word count for a specified section
-  function displayWordCount(sectionId, outputId) {
-    // Get the text content from the specified section
-    const text = document.getElementById(sectionId).textContent;
-    // Split text into words based on spaces and filter out any empty strings
-    const wordArray = text.trim().split(/\s+/);
-    // Count the words
-    const wordCount = wordArray.length;
-    // Return the word count for summing purposes
-    return wordCount;
   }
-  // Function to calculate and display total word count from selected sections
+
+  async function verifyLastUpdatedTime() {
+    document.getElementById('last-updated').innerText = 'Verifying...';
+    await getLastUpdatedTime();
+    alert("Last modified time has been successfully verified from GitHub API.");
+  }
+
+  ////////////////////////////////////////////////////////////////////////////////
+  // Word count function: includes the abstract, main article, figures, table and references
+  ////////////////////////////////////////////////////////////////////////////////
+  function displayWordCount(sectionSelector) {
+    const elements = document.querySelectorAll(sectionSelector);
+    const text = [...elements].map(element => element.textContent.trim()).join(' ');
+    const wordArray = text.match(/\b[\w’'-]+\b/g) || [];
+    return wordArray.length;
+  }
+
   function displayTotalWordCount() {
-    // Calculate word count for each section and accumulate the total
-    const IntroductionCount = displayWordCount("Introduction_InText");
-    const AnalysisCount = displayWordCount("Analysis_InText");
-    // Calculate the sum of all selected sections
-    const totalWordCount = IntroductionCount + AnalysisCount;
-    // Display the total word count
-    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+    const totalWordCount = displayWordCount(
+      '#abstract p, main section:not(#abstract):not(#references) p, ' +
+      'main section:not(#abstract):not(#references) td, ' +
+      'main section:not(#abstract):not(#references) th, ' +
+      'main section:not(#abstract):not(#references) figcaption, #references li'
+    );
+    document.getElementById('totalWordCount').innerText = `Total word count: ${totalWordCount}`;
   }
-  // Run the function for specific sections and display total count when the page loads
-  window.onload = displayTotalWordCount;
+
+  // One combined load handler prevents one function overwriting another.
+  window.addEventListener('load', () => {
+    getLastUpdatedTime();
+    displayTotalWordCount();
+  });
 </script>
-</body>
-</html>
-    
-    
-    
-    
-
-
+</body></html>
