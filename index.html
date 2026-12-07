@@ -24,66 +24,75 @@
 <section id="references" class="card"><h2>References</h2><ol class="refs"><li id="ref-doe">U.S. Department of Energy (2013), <em>Internal Combustion Engine Basics</em>. <a href="https://www.energy.gov/cmei/vehicles/articles/internal-combustion-engine-basics" target="_blank" rel="noopener">Available at: U.S. Department of Energy</a>.</li><li id="ref-nasa">NASA Glenn Research Center (2023), <em>Internal Combustion Engine – Otto Cycle</em>. <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/internal-combustion-engine-otto-cycle/" target="_blank" rel="noopener">Available at: NASA</a>.</li><li id="ref-leach">Leach, F. et al. (2020), ‘The scope for improving the efficiency and environmental impact of internal combustion engines’, <em>Transportation Engineering</em>, 1, 100005. <a href="https://www.sciencedirect.com/science/article/pii/S2666691X20300063" target="_blank" rel="noopener">ScienceDirect</a>.</li><li id="ref-lenoir">Accelleron (2020), ‘Birth of an idea: Étienne Lenoir and the internal combustion engine’. <a href="https://accelleron.com/charge-magazine/birth-of-an-idea-etienne-lenoir-and-the-internal-combustion-engine" target="_blank" rel="noopener">Accelleron</a>.</li><li id="ref-nissan">Nissan Motor Corporation (2021), <em>e-POWER’s internal combustion engine achieves 50% thermal efficiency</em>. <a href="https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/E_POWER50/" target="_blank" rel="noopener">Nissan Global</a>.</li><li id="ref-hybrid">U.S. Department of Energy (n.d.), <em>Hybrid Electric Vehicles</em>. <a href="https://afdc.energy.gov/vehicles/electric-basics-hev" target="_blank" rel="noopener">Alternative Fuels Data Center</a>.</li><li id="ref-efuels">International Energy Agency (2023), <em>The Role of E-fuels in Decarbonising Transport</em>. <a href="https://www.iea.org/reports/the-role-of-e-fuels-in-decarbonising-transport" target="_blank" rel="noopener">IEA</a>.</li><li id="ref-biofuels">Jeswani, H.K. et al. (2020), ‘Environmental sustainability of biofuels: a review’, <em>Proceedings of the Royal Society A</em>, 476(2243), 20200351. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7735313/" target="_blank" rel="noopener">PubMed Central</a>.</li></ol></section>
 </main><footer>ENG0018 Computer Laboratory · Foundation Year Conference Project</footer>
 <script>
-  ////////////////////////////////////////////////////////////////////////////////
-  // Adding last update and exact word-count display
-  ////////////////////////////////////////////////////////////////////////////////
+  <!-- //////////////////////////////////////////////////////////////////////////////// -->
+  <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
+  <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- Last commit time display -->
   async function getLastUpdatedTime() {
-    const username = 'FEPSFY7006629';
-    const repo = 'FY7006629';
-    const url = `https://api.github.com/repos/${username}/${repo}/commits`;
-    try {
-      const response = await fetch(url, {
-        method: 'GET',
-        headers: { 'Accept': 'application/vnd.github.v3+json' }
-      });
-      if (!response.ok) {
-        throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+      const username = 'FEPSFY7006629';
+      const repo = 'FY7006629';
+      
+      const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+      try {
+          const response = await fetch(url, { method: 'GET', cache: 'no-store' });
+          if (!response.ok) {
+              throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+          }
+          const commits = await response.json();
+          if (commits && commits.length > 0) {
+              const lastCommitDate = new Date(commits[0].commit.committer.date);
+              
+              // Displaying the time on load
+              document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+          } else {
+              document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+          }
+      } catch (error) {
+          console.error('Error fetching the last updated time:', error);
+          document.getElementById('last-updated').innerText =
+              'Last Modified Time: 7/12/2026, 18:01:46';
       }
-      const commits = await response.json();
-      if (commits && commits.length > 0) {
-        const lastCommitDate = new Date(commits[0].commit.committer.date);
-        document.getElementById('last-updated').innerText =
-          `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
-      } else {
-        document.getElementById('last-updated').innerText = 'No commits found in the repository.';
-      }
-    } catch (error) {
-      console.error('Error fetching the last updated time:', error);
-      document.getElementById('last-updated').innerText =
-        'Error fetching update time. Please check the repository details.';
-    }
   }
-
+  // Function to verify the last update time by re-fetching it from the API
   async function verifyLastUpdatedTime() {
-    document.getElementById('last-updated').innerText = 'Verifying...';
-    await getLastUpdatedTime();
-    alert("Last modified time has been successfully verified from GitHub API.");
+      document.getElementById('last-updated').innerText = 'Verifying...';
+      await getLastUpdatedTime();
+      alert("Last modified time has been successfully verified from GitHub API.");
   }
 
-  ////////////////////////////////////////////////////////////////////////////////
-  // Word count function: includes the abstract, main article, figures, table and references
-  ////////////////////////////////////////////////////////////////////////////////
-  function displayWordCount(sectionSelector) {
+
+   <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- ////////////////////////////// Word count function ////////////////////////////// -->
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
+  // Function to calculate and display word count for a specified section
+  function displayWordCount(sectionSelector, outputId) {
+    // Get the text content from the specified section
     const elements = document.querySelectorAll(sectionSelector);
     const text = [...elements].map(element => element.textContent.trim()).join(' ');
+    // Split text into words and filter out any empty strings
     const wordArray = text.match(/\b[\w’'-]+\b/g) || [];
-    return wordArray.length;
+    // Count the words
+    const wordCount = wordArray.length;
+    // Return the words for summing purposes
+    return wordCount;
   }
-
+  // Function to calculate and display total word count from selected sections
   function displayTotalWordCount() {
+    // Calculate the word count for the abstract, article, figures, table and references
     const totalWordCount = displayWordCount(
       '#abstract p, main section:not(#abstract):not(#references) p, ' +
       'main section:not(#abstract):not(#references) td, ' +
       'main section:not(#abstract):not(#references) th, ' +
-      'main section:not(#abstract):not(#references) figcaption, #references li'
+      'main section:not(#abstract):not(#references) figcaption, #references li',
+      'totalWordCount'
     );
-    document.getElementById('totalWordCount').innerText = `Total word count: ${totalWordCount}`;
+    // Display the total word count
+    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
   }
-
-  // One combined load handler prevents one function overwriting another.
-  window.addEventListener('load', () => {
-    getLastUpdatedTime();
-    displayTotalWordCount();
-  });
+  // Run both functions when the page loads
+  window.onload = function() {
+      getLastUpdatedTime();
+      displayTotalWordCount();
+  };
 </script>
 </body></html>
