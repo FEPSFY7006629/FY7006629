@@ -215,7 +215,50 @@
         <div class="doc-meta" id="metadata-checks">
             <div id="last-updated" role="status">Last Modified Time: Loading last update time...</div>
             <button id="verify-updated" type="button" onclick="verifyLastUpdatedTime()" style="display:block;margin:10px auto;padding:8px 16px;border:1px solid #cfe7ea;border-radius:6px;background:#fff;color:#102a43;cursor:pointer">Verify Last Modified Time</button>
-            
+            <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- ////////////////////////////// Word count function ////////////////////////////// -->
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- Placeholder for total word count -->
+    <p id="totalWordCount"></p>
+    <hr>
+    <script>
+    // Function to calculate and display word count for a specified section
+    function displayWordCount(sectionId, outputId) {
+        // Get the text content from the specified section
+        const text = document.getElementById(sectionId).textContent;
+        // Split text into words based on spaces and filter out any empty strings
+        const wordArray = text.trim().split(/\s+/);
+        // Count the words
+        const wordCount = wordArray.length;
+        // Return the word count for summing purposes
+        return wordCount;
+    }
+    // Function to calculate and display total word count from selected sections
+    function displayTotalWordCount() {
+        // Calculate word count for each section and accumulate the total
+        const IntroductionCount = displayWordCount("Introduction_InText");
+        const Introduction2Count = displayWordCount("Introduction2_InText");
+        const OperationCount = displayWordCount("Operation_InText");
+        const Operation2Count = displayWordCount("Operation2_InText");
+        const FigureCount = displayWordCount("FigText1");
+        const Figure2Count = displayWordCount("FigText2");
+        const Figure3Count = displayWordCount("FigText3");
+        const EfficiencyCount = displayWordCount("Efficiency_InText");
+        const Efficiency2Count = displayWordCount("Efficiency2_InText");
+        const ConclusionCount = displayWordCount("Conclusion_InText");
+        const Conclusion2Count = displayWordCount("Conclusion2_InText");
+        const Conclusion3Count = displayWordCount("Conclusion3_InText");
+        const Conclusion4Count = displayWordCount("Conclusion4_InText");
+        const Conclusion5Count = displayWordCount("Conclusion5_InText");
+       
+        // Calculate the sum of all selected sections
+        const totalWordCount = IntroductionCount + Introduction2Count + OperationCount + Operation2Count+ FigureCount + Figure2Count + Figure3Count + EfficiencyCount + Efficiency2Count +ConclusionCount+ Conclusion2Count + Conclusion3Count + Conclusion4Count + Conclusion5Count;
+        // Display the total word count
+        document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+    }
+    // Run the function for specific sections and display total count when the page loads
+    window.onload = displayTotalWordCount;
+    </script>
             <hr style="border:0;border-top:1px solid #cfe7ea;margin:.8rem 0 0">
         </div>
     </header>
@@ -493,49 +536,6 @@
         window.addEventListener('load', getLastUpdatedTime);
     </script>
 
-    <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <!-- ////////////////////////////// Word count function ////////////////////////////// -->
-    <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <!-- Placeholder for total word count -->
-    <p id="totalWordCount"></p>
-    <hr>
-    <script>
-    // Function to calculate and display word count for a specified section
-    function displayWordCount(sectionId, outputId) {
-        // Get the text content from the specified section
-        const text = document.getElementById(sectionId).textContent;
-        // Split text into words based on spaces and filter out any empty strings
-        const wordArray = text.trim().split(/\s+/);
-        // Count the words
-        const wordCount = wordArray.length;
-        // Return the word count for summing purposes
-        return wordCount;
-    }
-    // Function to calculate and display total word count from selected sections
-    function displayTotalWordCount() {
-        // Calculate word count for each section and accumulate the total
-        const IntroductionCount = displayWordCount("Introduction_InText");
-        const Introduction2Count = displayWordCount("Introduction2_InText");
-        const OperationCount = displayWordCount("Operation_InText");
-        const Operation2Count = displayWordCount("Operation2_InText");
-        const FigureCount = displayWordCount("FigText1");
-        const Figure2Count = displayWordCount("FigText2");
-        const Figure3Count = displayWordCount("FigText3");
-        const EfficiencyCount = displayWordCount("Efficiency_InText");
-        const Efficiency2Count = displayWordCount("Efficiency2_InText");
-        const ConclusionCount = displayWordCount("Conclusion_InText");
-        const Conclusion2Count = displayWordCount("Conclusion2_InText");
-        const Conclusion3Count = displayWordCount("Conclusion3_InText");
-        const Conclusion4Count = displayWordCount("Conclusion4_InText");
-        const Conclusion5Count = displayWordCount("Conclusion5_InText");
-       
-        // Calculate the sum of all selected sections
-        const totalWordCount = IntroductionCount + Introduction2Count + OperationCount + Operation2Count+ FigureCount + Figure2Count + Figure3Count + EfficiencyCount + Efficiency2Count +ConclusionCount+ Conclusion2Count + Conclusion3Count + Conclusion4Count + Conclusion5Count;
-        // Display the total word count
-        document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
-    }
-    // Run the function for specific sections and display total count when the page loads
-    window.onload = displayTotalWordCount;
-    </script>
+    
 </body>
 </html>
