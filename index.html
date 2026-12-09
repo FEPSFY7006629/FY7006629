@@ -212,41 +212,38 @@
     <header class="hero">
         <h1>Can the Internal-Combustion Engine Remain Relevant?</h1>
         <p>ENG0018 Conference Project · Efficiency, emissions and the changing role of combustion power</p>
-      <div class="doc-meta" id="metadata-checks">
-    <div id="last-updated" role="status">Last Modified Time: Loading...</div>
-    <button id="verify-updated" type="button" onclick="verifyLastUpdatedTime()" style="margin: 10px 0; padding: 8px 16px; border: 1px solid #cfe7ea; border-radius: 6px; background: #fff; color: #102a43; cursor: pointer;">
-        Verify Last Modified Time
-    </button>
-    <div>Total word count: <span id="totalWordCount">0</span></div>
-    <hr style="border: 0; border-top: 1px solid #cfe7ea; margin: .8rem 0 0;">
-</div>
-
+        <div class="doc-meta" id="metadata-checks">
+            <div id="last-updated" role="status">Last Modified Time: Loading last update time...</div>
+            <button id="verify-updated" type="button" onclick="verifyLastUpdatedTime()" style="display:block;margin:10px auto;padding:8px 16px;border:1px solid #cfe7ea;border-radius:6px;background:#fff;color:#102a43;cursor:pointer">Verify Last Modified Time</button>
+            
+            <hr style="border:0;border-top:1px solid #cfe7ea;margin:.8rem 0 0">
+        </div>
     </header>
     <main class="page">
         <section id="abstract" class="card">
             <h2>Abstract</h2>
-            <p>The internal combustion engine (ICE) has been the backbone of global transportation for over a century, however its future is uncertain owing to the emissions of pollutants and greenhouse gases. This article will discuss the principles of a four-stroke ICE and how it differs from the theoretically more efficient Otto cycle, hybrids, and the effect of using lower-carbon fuels. Although efficiencies have improved significantly since the first ICE created by Étienne Lenoir, it seems unlikely that there will be further significant increases. ICEs are unlikely to disappear immediately, however they will become more niche with increasing electrification.</p>
+            <p>The internal combustion engine (ICE) has been the backbone of global transportation for over a century, however it’s future is uncertain owing to the emissions of pollutants and greenhouses gases. This article will discuss the principles of a four-stroke ICE and how it differs from the theoretically more efficient Otto cycle, hybrids, and the effect of using lower carbon fuels. Although efficiencies have improved significantly since the first ICE created by Étienne Lenoir, it seems unlikely that there will be further significant increases. ICEs are unlikely to disappear immediately, however they will become more niche with increasing electrification.</p>
         </section>
         <section class="card">
             <h2>Introduction</h2>
-            <p>The internal combustion engine (ICE) works by turning controlled chemical reactions (controlled explosions) into a useful form of energy. Chemical energy is stored within the molecules of its fuel. These controlled explosions take place within the engine itself and release this chemical energy, some of which is converted into useful energy to make the piston move and some of which turns into heat. The back-and-forth motion of the piston is what ends up rotating the crankshaft. The development of the ICE was instrumental in enabling the creation of industries comparable in scale to nations.</p>
-            <p>
-                ICEs are highly efficient processes, however most of the energy released from the combustion of fuel is considered wasted. Thus the engineering question is: How can we better relate the power delivered by an ICE to its efficiency and environmental acceptability?
+            <p id="Introduction_InText">The internal combustion engine (ICE) works by turning controlled chemical reactions (controlled explosions) into a useful form of energy. Chemical energy is stored within the molecules of its fuel. These controlled explosions take place within the engine itself and release this chemical energy, some of which is converted into useful energy to make the piston move and some of which turns into heat. The back-and-forth motion of the piston is what ends up rotating the crankshaft. The development of the ICE was instrumental in enabling the creation of industries comparable in scale to nations.</p>
+            <p id="Introduction2_InText">
+                ICEs are highly efficient processes, however most of the energy released from the combustion of fuel is considered wasted. Thus the engineering question is: “How can we better relate the power delivered by an ICE to its efficiency and environmental acceptability?” 
                 <a class="cite" href="#ref-doe">(U.S. Department of Energy, 2013)</a>
             </p>
         </section>
         <section id="operation" class="card">
             <h2>How the engine works</h2>
-            <p>
-                A four-stroke engine has four stages: Intake, Compression, Power and Exhaust, or Suck, Squeeze, Bang, Blow. A timing belt or chain synchronises the crankshaft and camshaft. Camshaft lobes open and close the valves. During intake, the piston moves down and draws in the air-fuel mixture. With both valves closed, the piston compresses it; ignition creates expanding gases that push the piston down during the power stroke. The connecting rod transfers this force to the crankshaft. Finally, the exhaust valve opens and waste gases leave. 
+            <p id="Operation_InText">
+                A four-stroke engine has four stages: Intake, Compression, Power and Exhaust, or “Suck, Squeeze, Bang, Blow”. A timing belt or chain synchronises the crankshaft and camshaft. Camshaft lobes open and close the valves. During intake, the piston moves down and draws in the air-fuel mixture. With both valves closed, the piston compresses it; ignition creates expanding gases that push the piston down during the power stroke. The connecting rod transfers this force to the crankshaft. Finally, the exhaust valve opens and waste gases leave. 
                 <a class="cite" href="#ref-nasa">(NASA Glenn Research Center, 2023)</a>
             </p>
-            <p>
+            <p id="Operation2_InText">
                 A diesel engine follows a similar four-stroke cycle, but compresses air first and adds fuel later for ignition instead of using a spark plug. 
                 <a class="cite" href="#ref-doe">(U.S. Department of Energy, 2013)</a>
             </p>
             <figure class="figure">
-                <svg class="engine-svg" viewBox="0 0 680 260" role="img" aria-label="Four stages of a four-stroke engine">
+                <svg id="FigText1" class="engine-svg" viewBox="0 0 680 260" role="img" aria-label="Four stages of a four-stroke engine">
                     <rect x="22" y="56" width="140" height="120" rx="8" fill="#e6f1f5" stroke="#102a43" stroke-width="3"/>
                     <rect x="188" y="56" width="140" height="120" rx="8" fill="#e6f1f5" stroke="#102a43" stroke-width="3"/>
                     <rect x="354" y="56" width="140" height="120" rx="8" fill="#e6f1f5" stroke="#102a43" stroke-width="3"/>
@@ -291,17 +288,17 @@
         </section>
         <section id="efficiency" class="card">
             <h2>Efficiency constraints analysis</h2>
-            <p>
-                Of course, some of this heat is lost through the cooling system, some is lost through the exhaust, some energy goes into overcoming pumping and friction losses. So efficiency in practice is not as good as ideal efficiency. Typical efficiencies for spark ignition engines are in the order of 20-25% 
+            <p id="Efficiency_InText">
+                Of course, some of this heat is lost through the cooling system, some is lost through the exhaust, some energy goes into overcoming pumping and friction losses. So efficiency in practice is not as good as ideal efficiency. Typical efficiencies for spark ignition engines are in the order of 20–25% 
                 <a class="cite" href="#ref-leach">(Leach et al., 2020)</a>
                 .
             </p>
-            <p>
-                Since Lenoir's engine achieved about 5% efficiency, it's clear that engine efficiency has increased significantly since then. Nissan for instance mentions a 50% thermal efficiency for an e-POWER engine, but this number refers to a very specific (and unlikely) driving condition and is not representative of real-world fuel consumption. 
+            <p id="Efficiency2_InText">
+                Since Lenoir’s engine achieved about 5% efficiency, it’s clear that engine efficiency has increased significantly since then. Nissan for instance mentions a 50% thermal efficiency for an e-POWER engine, but this number refers to a very specific (and unlikely) driving condition and is not representative of real world fuel consumption. 
                 <a class="cite" href="#ref-lenoir">(Accelleron, 2020)</a>
                 <a class="cite" href="#ref-nissan">(Nissan Motor Corporation, 2021)</a>
             </p>
-            <figure class="figure">
+            <figure id="FigText2" class="figure">
                 <h3>Reported thermal-efficiency benchmarks</h3>
                 <div class="chart">
                     <div class="bar-row">
@@ -309,14 +306,14 @@
                         <div class="track">
                             <div class="bar" style="width:10%"></div>
                         </div>
-                        <b>5%</b>
+                        <b>4–5%</b>
                     </div>
                     <div class="bar-row">
                         <span>Typical SI vehicle</span>
                         <div class="track">
                             <div class="bar" style="width:45%"></div>
                         </div>
-                        <b>20-25%</b>
+                        <b>20–25%</b>
                     </div>
                     <div class="bar-row">
                         <span>Specialised e-POWER engine</span>
@@ -330,14 +327,14 @@
                     <strong>Figure 2.</strong>
                 </figcaption>
             </figure>
-            <table>
+            <table id="FigText3">
                 <caption>
                     <strong>Table 1.</strong>
                 </caption>
                 <thead>
                     <tr>
                         <th>Challenge</th>
-                        <th>Why it's important</th>
+                        <th>Why its important</th>
                         <th>Response</th>
                     </tr>
                 </thead>
@@ -349,26 +346,26 @@
                     </tr>
                     <tr>
                         <td>Combustion emissions</td>
-                        <td>CO2 is linked to fuel carbon. Particulate matter affect air quality</td>
-                        <td>After-treatment, cleaner fuels and reduced fuel use/aggressive driving</td>
+                        <td>CO2 is linked to fuel carbon. Matter particulates affect air quality</td>
+                        <td>After treatment, cleaner fuels and reduced fuel use/aggressive driving</td>
                     </tr>
                 </tbody>
             </table>
         </section>
         <section id="future" class="card">
             <h2>Conclusion: Hybridisation, lower-carbon fuels and the future</h2>
-            <p>
-                Instead of improving the engine itself hybrid vehicles can make use of the limited performance by using an electric motor. When stopping regenerative braking stores the kinetic energy in a battery instead of being converted into heat by brakes. Hybrid vehicles can also turn off the engine when the vehicle is stationary. The U.S. Department of Energy names as important hybrid features: electric assist, on and off engine cycling and regenerative braking all of which help in reducing emissions. Thus hybridising an internal combustion engine does not make it completely environmentally friendly as it still requires fuel. 
+            <p id="Conclusion_InText">
+                Instead of improving the engine itself hybrid vehicles can make use of the limited performance by using an electric motor. When stopping regenerative breaking stores the kinetic energy in a battery instead of being converted into heat by brakes. Hybrid vehicles can also turn off the engine when the vehicle is stationary. The US department of Energy names as important hybrid features: electric assist, on and off engine cycling and regenerative braking all of which help in reducing emissions. Thus hybridising an internal combustion engine does not make it completely environmentally friendly as it still requires fuel. 
                 <a class="cite" href="#ref-hybrid">(U.S. Department of Energy, n.d.)</a>
             </p>
-            <p>
-                Other factors that can contribute towards increasing the efficiency of modern ICE are using lower-carbon fuels. These include synthetic fuels (made from carbon sources, e.g. coal or biomass, and hydrogen) and biofuels (e.g. added to petrol or diesel). The IEA state that for e-fuels (i.e. synthetic fuels made using electricity) to have a low carbon footprint, the carbon footprint of the electricity used to synthesise them must also be low. This is because they require a lot of energy to produce meaning their carbon footprint could be worse than many fossil fuels and they are expensive. 
+            <p id="Conclusion2_InText">
+                Other factors that can contribute towards increasing the efficiency of modern ICE are using lower carbon fuels. These include synthetic fuels (made from carbon sources, e.g. coal or biomass, and hydrogen) and biofuels (e.g. added to petrol or diesel). The IEA state that for e-fuels (i.e. synthetic fuels made using electricity) to have a low carbon footprint, the carbon footprint of the electricity used to synthesise them must also be low. This is because they require a lot of energy to produce meaning their carbon footprint could be worse than many fossil fuels and they are expensive. 
                 <a class="cite" href="#ref-efuels">(International Energy Agency, 2023)</a>
                 <a class="cite" href="#ref-biofuels">(Jeswani et al., 2020)</a>
             </p>
-            <p>Although highly efficient during running, ICE vehicles are expensive, contain limited battery life and possess great externalities (air pollution, carbon emissions etc.). Thus, their continuation will largely be dependent on usage. Hybrid vehicles, as well as lower-carbon fuels could still prove useful in industries such as HGV, shipping and aviation in which fully electric powertrains have proven to be expensive and difficult to implement so far.</p>
-            <p>Although there has been extensive research on improving ICE efficiency through hybridisation, fuel type, after treatment etc., there are still inherent inefficiencies (heat, friction, exhaust) associated with the ICE. Electric vehicles seem like an obvious alternative; however, some applications (shipping, long-haul HGV, aviation) make it impractical at this time. The ICE will not disappear completely but its use will become more niche.</p>
-            <p>In practical terms, this means that the best powertrain will depend on the job it must perform. A small town car may benefit from electrification, while a vehicle working for long hours away from charging infrastructure may still need combustion power. This makes the future more about choice than sudden replacement.</p>
+            <p id="Conclusion3_InText">Although highly efficient during running, ICE vehicles are expensive, contain limited battery life and possess great externalities (air pollution, carbon emissions etc.). Thus, their continuation will largely be dependent on usage. Hybrid vehicles, as well as lower carbon fuels could still prove useful in industries such as HGV, shipping and aviation in which fully electric powertrains have proven to be expensive and difficult to implement so far.</p>
+            <p id="Conclusion4_InText">Although there has been extensive research on improving ICE efficiency through hybridisation, fuel type, after treatment etc., there are still inherent inefficiencies (heat, friction, exhaust) associated with the ICE. Electric vehicles seem like an obvious alternative; however, some applications (shipping, long haul HGV, aviation) make it impractical at this time. The ICE will not disappear completely but its use will become more niche.</p>
+            <p id="Conclusion5_InText">In practical terms, this means that the best powertrain will depend on the job it must perform. A small town car may benefit from electrification, while a vehicle working for long hours away from charging infrastructure may still need combustion power. This makes the future more about choice than sudden replacement.</p>
         </section>
         <section id="references" class="card">
             <h2>References</h2>
@@ -382,26 +379,26 @@
                 </li>
                 <li id="ref-nasa">
                     NASA Glenn Research Center (2023), 
-                    <em>Internal Combustion Engine Otto Cycle</em>
+                    <em>Internal Combustion Engine – Otto Cycle</em>
                     . 
                     <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/internal-combustion-engine-otto-cycle/" target="_blank" rel="noopener">Available at: NASA</a>
                     .
                 </li>
                 <li id="ref-leach">
-                    Leach, F. et al. (2020), The scope for improving the efficiency and environmental impact of internal combustion engines, 
+                    Leach, F. et al. (2020), ‘The scope for improving the efficiency and environmental impact of internal combustion engines’, 
                     <em>Transportation Engineering</em>
                     , 1, 100005. 
                     <a href="https://www.sciencedirect.com/science/article/pii/S2666691X20300063" target="_blank" rel="noopener">ScienceDirect</a>
                     .
                 </li>
                 <li id="ref-lenoir">
-                    Accelleron (2020), Birth of an idea: Étienne Lenoir and the internal combustion engine. 
+                    Accelleron (2020), ‘Birth of an idea: Étienne Lenoir and the internal combustion engine’. 
                     <a href="https://accelleron.com/charge-magazine/birth-of-an-idea-etienne-lenoir-and-the-internal-combustion-engine" target="_blank" rel="noopener">Accelleron</a>
                     .
                 </li>
                 <li id="ref-nissan">
                     Nissan Motor Corporation (2021), 
-                    <em>e-POWER's internal combustion engine achieves 50% thermal efficiency</em>
+                    <em>e-POWER’s internal combustion engine achieves 50% thermal efficiency</em>
                     . 
                     <a href="https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/E_POWER50/" target="_blank" rel="noopener">Nissan Global</a>
                     .
@@ -421,7 +418,7 @@
                     .
                 </li>
                 <li id="ref-biofuels">
-                    Jeswani, H.K. et al. (2020), Environmental sustainability of biofuels: a review, 
+                    Jeswani, H.K. et al. (2020), ‘Environmental sustainability of biofuels: a review’, 
                     <em>Proceedings of the Royal Society A</em>
                     , 476(2243), 20200351. 
                     <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7735313/" target="_blank" rel="noopener">PubMed Central</a>
@@ -455,32 +452,90 @@
             </p>
         </section>
     </main>
-    <footer>ENG0018 Computer Laboratory Â· Foundation Year Conference Project</footer>
-  
+    <footer>ENG0018 Computer Laboratory · Foundation Year Conference Project</footer>
     <script>
-        
-function updateWordCount() {
-    const mainClone = document.querySelector('main').cloneNode(true);
-    
-    // Remove Abstract and References from the clone
-    mainClone.querySelectorAll('#abstract, #references').forEach(el => el.remove());
-    
-    const bodyText = mainClone.innerText || mainClone.textContent || '';
-    const words = bodyText.trim().split(/\s+/).filter(word => word.length > 0);
-    
-    document.getElementById('totalWordCount').textContent = words.length;
-}
+        async function getLastUpdatedTime() {
+            const username = 'FEPSFY7006629';
+            const repo = 'FY7006629';
+           
+            const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/vnd.github.v3+json',
+                    }
+                });
+                if (!response.ok) {
+                    throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+                }
+                const commits = await response.json();
+                if (commits && commits.length > 0) {
+                    const lastCommitDate = new Date(commits[0].commit.committer.date);
+                   
+                    // Displaying the time on load
+                    document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+                } else {
+                    document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+                }
+            } catch (error) {
+                console.error('Error fetching the last updated time:', error);
+                document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+            }
+        }
+        // Function to verify the last update time by re-fetching it from the API
+        async function verifyLastUpdatedTime() {
+            document.getElementById('last-updated').innerText = 'Verifying...';
+            await getLastUpdatedTime();
+            alert("Last modified time has been successfully verified from GitHub API.");
+        }
+        // Initial load to display the time on page load
+        window.addEventListener('load', getLastUpdatedTime);
+    </script>
 
-function verifyLastUpdatedTime() {
-    const updatedEl = document.getElementById('last-updated');
-    updatedEl.textContent = 'Last Modified Time: ' + document.lastModified;
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-    updateWordCount();
-    verifyLastUpdatedTime();
-});
-</script>
-
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- ////////////////////////////// Word count function ////////////////////////////// -->
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- Placeholder for total word count -->
+    <p id="totalWordCount"></p>
+    <hr>
+    <script>
+    // Function to calculate and display word count for a specified section
+    function displayWordCount(sectionId, outputId) {
+        // Get the text content from the specified section
+        const text = document.getElementById(sectionId).textContent;
+        // Split text into words based on spaces and filter out any empty strings
+        const wordArray = text.trim().split(/\s+/);
+        // Count the words
+        const wordCount = wordArray.length;
+        // Return the word count for summing purposes
+        return wordCount;
+    }
+    // Function to calculate and display total word count from selected sections
+    function displayTotalWordCount() {
+        // Calculate word count for each section and accumulate the total
+        const IntroductionCount = displayWordCount("Introduction_InText");
+        const Introduction2Count = displayWordCount("Introduction2_InText");
+        const OperationCount = displayWordCount("Operation_InText");
+        const Operation2Count = displayWordCount("Operation2_InText");
+        const FigureCount = displayWordCount("FigText1");
+        const Figure2Count = displayWordCount("FigText2");
+        const Figure3Count = displayWordCount("FigText3");
+        const EfficiencyCount = displayWordCount("Efficiency_InText");
+        const Efficiency2Count = displayWordCount("Efficiency2_InText");
+        const ConclusionCount = displayWordCount("Conclusion_InText");
+        const Conclusion2Count = displayWordCount("Conclusion2_InText");
+        const Conclusion3Count = displayWordCount("Conclusion3_InText");
+        const Conclusion4Count = displayWordCount("Conclusion4_InText");
+        const Conclusion5Count = displayWordCount("Conclusion5_InText");
+       
+        // Calculate the sum of all selected sections
+        const totalWordCount = IntroductionCount + Introduction2Count + OperationCount + Operation2Count+ FigureCount + Figure2Count + Figure3Count + EfficiencyCount + Efficiency2Count +ConclusionCount+ Conclusion2Count + Conclusion3Count + Conclusion4Count + Conclusion5Count;
+        // Display the total word count
+        document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+    }
+    // Run the function for specific sections and display total count when the page loads
+    window.onload = displayTotalWordCount;
+    </script>
 </body>
 </html>
