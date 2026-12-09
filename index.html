@@ -226,7 +226,7 @@
         </section>
         <section class="card">
             <h2>Introduction</h2>
-            <p>The internal combustion engine (ICE) works by turning controlled chemical reactions (controlled explosions) into a useful form of energy. Chemical energy is stored within the molecules of its fuel. These controlled explosions take place within the engine itself and release this chemical energy, some of which is converted into useful energy to make the piston move and some of which turns into heat. The back-and-forth motion of the piston is what ends up rotating the crankshaft. The development of the ICE was instrumental in enabling the creation of industries comparable in scale to nations.</p>
+            <p id="testt">The internal combustion engine (ICE) works by turning controlled chemical reactions (controlled explosions) into a useful form of energy. Chemical energy is stored within the molecules of its fuel. These controlled explosions take place within the engine itself and release this chemical energy, some of which is converted into useful energy to make the piston move and some of which turns into heat. The back-and-forth motion of the piston is what ends up rotating the crankshaft. The development of the ICE was instrumental in enabling the creation of industries comparable in scale to nations.</p>
             <p>
                 ICEs are highly efficient processes, however most of the energy released from the combustion of fuel is considered wasted. Thus the engineering question is: How can we better relate the power delivered by an ICE to its efficiency and environmental acceptability?
                 <a class="cite" href="#ref-doe">(U.S. Department of Energy, 2013)</a>
@@ -514,7 +514,7 @@
     // Function to calculate and display total word count from selected sections
     function displayTotalWordCount() {
         // Calculate word count for each section and accumulate the total
-        const IntroductionCount = displayWordCount("Introduction_InText");
+        const IntroductionCount = displayWordCount("testt");
         const AnalysisCount = displayWordCount("Analysis_InText");
         // Calculate the sum of all selected sections
         const totalWordCount = IntroductionCount + AnalysisCount;
