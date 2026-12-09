@@ -212,12 +212,15 @@
     <header class="hero">
         <h1>Can the Internal-Combustion Engine Remain Relevant?</h1>
         <p>ENG0018 Conference Project · Efficiency, emissions and the changing role of combustion power</p>
-        <div class="doc-meta" id="metadata-checks">
-            <div id="last-updated" role="status">Last Modified Time: Loading last update time...</div>
-            <button id="verify-updated" type="button" onclick="verifyLastUpdatedTime()" style="display:block;margin:10px auto;padding:8px 16px;border:1px solid #cfe7ea;border-radius:6px;background:#fff;color:#102a43;cursor:pointer">Verify Last Modified Time</button>
-          Total word count:  <p id="totalWordCount" style="margin:.5rem 0 0"></p>
-            <hr style="border:0;border-top:1px solid #cfe7ea;margin:.8rem 0 0">
-        </div>
+      <div class="doc-meta" id="metadata-checks">
+    <div id="last-updated" role="status">Last Modified Time: Loading...</div>
+    <button id="verify-updated" type="button" onclick="verifyLastUpdatedTime()" style="margin: 10px 0; padding: 8px 16px; border: 1px solid #cfe7ea; border-radius: 6px; background: #fff; color: #102a43; cursor: pointer;">
+        Verify Last Modified Time
+    </button>
+    <div>Total word count: <span id="totalWordCount">0</span></div>
+    <hr style="border: 0; border-top: 1px solid #cfe7ea; margin: .8rem 0 0;">
+</div>
+
     </header>
     <main class="page">
         <section id="abstract" class="card">
@@ -226,7 +229,7 @@
         </section>
         <section class="card">
             <h2>Introduction</h2>
-            <p id="testt">The internal combustion engine (ICE) works by turning controlled chemical reactions (controlled explosions) into a useful form of energy. Chemical energy is stored within the molecules of its fuel. These controlled explosions take place within the engine itself and release this chemical energy, some of which is converted into useful energy to make the piston move and some of which turns into heat. The back-and-forth motion of the piston is what ends up rotating the crankshaft. The development of the ICE was instrumental in enabling the creation of industries comparable in scale to nations.</p>
+            <p>The internal combustion engine (ICE) works by turning controlled chemical reactions (controlled explosions) into a useful form of energy. Chemical energy is stored within the molecules of its fuel. These controlled explosions take place within the engine itself and release this chemical energy, some of which is converted into useful energy to make the piston move and some of which turns into heat. The back-and-forth motion of the piston is what ends up rotating the crankshaft. The development of the ICE was instrumental in enabling the creation of industries comparable in scale to nations.</p>
             <p>
                 ICEs are highly efficient processes, however most of the energy released from the combustion of fuel is considered wasted. Thus the engineering question is: How can we better relate the power delivered by an ICE to its efficiency and environmental acceptability?
                 <a class="cite" href="#ref-doe">(U.S. Department of Energy, 2013)</a>
@@ -453,74 +456,25 @@
         </section>
     </main>
     <footer>ENG0018 Computer Laboratory Â· Foundation Year Conference Project</footer>
+  
     <script>
-        async function getLastUpdatedTime() {
-            const username = 'FEPSFY7006629';
-            const repo = 'FY7006629';
-           
-            const url = `https://api.github.com/repos/${username}/${repo}/commits`;
-            try {
-                const response = await fetch(url, {
-                    method: 'GET',
-                    headers: {
-                        'Accept': 'application/vnd.github.v3+json',
-                    }
-                });
-                if (!response.ok) {
-                    throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
-                }
-                const commits = await response.json();
-                if (commits && commits.length > 0) {
-                    const lastCommitDate = new Date(commits[0].commit.committer.date);
-                   
-                    // Displaying the time on load
-                    document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
-                } else {
-                    document.getElementById('last-updated').innerText = 'No commits found in the repository.';
-                }
-            } catch (error) {
-                console.error('Error fetching the last updated time:', error);
-                document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
-            }
-        }
-        // Function to verify the last update time by re-fetching it from the API
-        async function verifyLastUpdatedTime() {
-            document.getElementById('last-updated').innerText = 'Verifying...';
-            await getLastUpdatedTime();
-            alert("Last modified time has been successfully verified from GitHub API.");
-        }
-        // Initial load to display the time on page load
-        window.addEventListener('load', getLastUpdatedTime);
-    </script>
+        
+function updateWordCount() {
+    const mainText = document.querySelector('main').innerText || '';
+    const words = mainText.trim().split(/\s+/).filter(word => word.length > 0);
+    document.getElementById('totalWordCount').textContent = words.length;
+}
 
-    <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <!-- ////////////////////////////// Word count function ////////////////////////////// -->
-    <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <!-- Placeholder for total word count -->
-    <p id="totalWordCount"></p>
-    <hr>
-    <script>
-    // Function to calculate and display word count for a specified section
-    function displayWordCount(sectionId) {
-        // Get the text content from the specified section
-        const text = document.getElementById(sectionId).textContent;
-        // Split text into words based on spaces and filter out any empty strings
-        const wordArray = text.trim().split(/\s+/);
-        // Count the words
-        const wordCount = wordArray.length;
-        // Return the word count for summing purposes
-        return wordCount;
-    }
-    // Function to calculate and display total word count from selected sections
-    function displayTotalWordCount() {
-        // Calculate word count for each section and accumulate the total
-        const IntroductionCount = displayWordCount("testt");
-        const AnalysisCount = displayWordCount("Analysis_InText");
-        // Calculate the sum of all selected sections
-        const totalWordCount = IntroductionCount + AnalysisCount;
-        // Display the total word count
-        document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
-    }
-    // Run the function for specific sections and display total count when the page loads
-    window.onload = displayTotalWordCount;
-    </script>
+function verifyLastUpdatedTime() {
+    const updatedEl = document.getElementById('last-updated');
+    updatedEl.textContent = 'Last Modified Time: ' + document.lastModified;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    updateWordCount();
+    verifyLastUpdatedTime();
+});
+</script>
+
+</body>
+</html>
