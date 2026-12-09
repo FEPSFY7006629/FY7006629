@@ -460,8 +460,14 @@
     <script>
         
 function updateWordCount() {
-    const mainText = document.querySelector('main').innerText || '';
-    const words = mainText.trim().split(/\s+/).filter(word => word.length > 0);
+    const mainClone = document.querySelector('main').cloneNode(true);
+    
+    // Remove Abstract and References from the clone
+    mainClone.querySelectorAll('#abstract, #references').forEach(el => el.remove());
+    
+    const bodyText = mainClone.innerText || mainClone.textContent || '';
+    const words = bodyText.trim().split(/\s+/).filter(word => word.length > 0);
+    
     document.getElementById('totalWordCount').textContent = words.length;
 }
 
