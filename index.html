@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+   <!-- viewport sets the right width n length for phones and pcs-->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Can the Internal-Combustion Engine Remain Relevant?</title>
     <style>
     :root {
+    /*  colour variables for whole page */
+
         --navy: #102a43;
         --blue: #1976d2;
         --teal: #168b8f;
@@ -15,6 +18,7 @@
         --paper: #f4f7fa;
         --line:#d9e2ec
     }
+    /*  widths include padding n borders for right sizing */
 
     * {
         box-sizing:border-box
@@ -23,6 +27,7 @@
     html {
         scroll-behavior:smooth
     }
+    /* whole pagemargin, background, text colour to def font */
 
     body {
         margin: 0;
@@ -40,7 +45,8 @@
         font:14px Arial, sans-serif
     }
 
-    .top a {
+        /* Style navigation bar  --- top of the page */
+.top a {
         color: #fff;
         text-decoration: none;
         margin-right:1rem
@@ -62,6 +68,7 @@
     .hero p {
         color:#d9eff2
     }
+    /* Limit article widthnd centre*/
 
     .page {
         max-width: 1050px;
@@ -176,6 +183,7 @@
         background: #eaf1f6;
         color:var(--navy)
     }
+    /* Add space betweenentries */
 
     .refs li {
         margin:.7rem 0
@@ -201,6 +209,10 @@
     </style>
 </head>
 <body>
+    <!--picture of surrey needed--> 
+    <img src="WebBanner2026.png"
+     alt="Web banner"
+     style="display:block; width:100%; max-width:900px; height:auto; margin:1rem auto;">
     <nav class="top">
         <a href="#abstract">Abstract</a>
         <a href="#operation">How it works</a>
@@ -259,7 +271,7 @@
     // Run the function for specific sections and display total count when the page loads
     window.onload = displayTotalWordCount;
     </script>
-            <hr style="border:0;border-top:1px solid #cfe7ea;margin:.8rem 0 0">
+          <!--<hr style="border:0;border-top:1px solid #cfe7ea;margin:.8rem 0 0"> // wrong line added?? other one kept -->  
         </div>
     </header>
     <main class="page">
@@ -287,6 +299,7 @@
             </p>
             <figure class="figure">
                 <svg id="FigText1" class="engine-svg" viewBox="0 0 680 260" role="img" aria-label="Four stages of a four-stroke engine">
+                <!--vector diagram w3 inspo -->
                     <rect x="22" y="56" width="140" height="120" rx="8" fill="#e6f1f5" stroke="#102a43" stroke-width="3"/>
                     <rect x="188" y="56" width="140" height="120" rx="8" fill="#e6f1f5" stroke="#102a43" stroke-width="3"/>
                     <rect x="354" y="56" width="140" height="120" rx="8" fill="#e6f1f5" stroke="#102a43" stroke-width="3"/>
@@ -336,7 +349,8 @@
                 <a class="cite" href="#ref-leach">(Leach et al., 2020)</a>
                 .
             </p>
-            <p id="Efficiency2_InText">
+           <!--mistake  wordcount incorrect id set wrong contanct alifa--> 
+           <p id="Efficiency2_InText">
                 Since Lenoir’s engine achieved about 5% efficiency, it’s clear that engine efficiency has increased significantly since then. Nissan for instance mentions a 50% thermal efficiency for an e-POWER engine, but this number refers to a very specific (and unlikely) driving condition and is not representative of real world fuel consumption. 
                 <a class="cite" href="#ref-lenoir">(Accelleron, 2020)</a>
                 <a class="cite" href="#ref-nissan">(Nissan Motor Corporation, 2021)</a>
